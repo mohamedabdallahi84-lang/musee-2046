@@ -25,7 +25,11 @@ export default function Accueil({ visitees }) {
         ))}
       </ul>
 
-      <Link to="/fin">Terminer la visite</Link>
+     <nav className="liens-bonus">
+  <Link to="/collection">🎩 Collection insolite</Link>
+  <Link to="/exposition">⏳ Exposition éphémère</Link>
+  <Link to="/fin">🏁 Terminer la visite</Link>
+</nav>
     </main>
   );
 }

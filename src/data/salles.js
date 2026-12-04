@@ -112,3 +112,55 @@ export const collectionInsolite = {
     { titre: "La Chaussette Intelligente", annee: 2039, description: "Elle retrouve sa paire toute seule. Un vrai miracle." },
   ],
 };
+export const expositions = {
+  matin: {
+    titre: "Exposition du matin : Les Aurores Solaires",
+    description:
+      "Chaque matin, les toits du monde captent la première lumière. Cette exposition éphémère raconte comment le soleil du matin alimente des millions de foyers en 2046.",
+  },
+  apresmidi: {
+    titre: "Exposition de l'après-midi : Les Écoles Sans Murs",
+    description:
+      "Des élèves de tous les pays apprennent ensemble sur des projets communs. Visible seulement pendant l'après-midi.",
+  },
+  nuit: {
+    titre: "Exposition de nuit : Les Souvenirs Qui S'effacent",
+    description:
+      "La nuit, le musée dévoile ses souvenirs les plus fragiles. Dépêche-toi : ils disparaîtront au lever du jour.",
+  },
+};
+
+export const quiz = [
+  {
+    question: "Quel objet capte le CO₂ de l'air et se répare tout seul ?",
+    options: ["Le Béton Vivant", "La Ville-Batterie", "L'Océan Propre"],
+    reponse: 0,
+  },
+  {
+    question: "Que permet le Traducteur Universel ?",
+    options: [
+      "Recharger son téléphone",
+      "Comprendre toutes les langues en direct",
+      "Retrouver ses chaussettes",
+    ],
+    reponse: 1,
+  },
+  {
+    question: "Comment est né le matériau qui purifie l'eau ?",
+    options: [
+      "Grâce à un concours Lépine",
+      "Pendant une mission spatiale",
+      "Grâce à une erreur de calcul dans un laboratoire",
+    ],
+    reponse: 2,
+  },
+  {
+    question: "Que fait le Bracelet Prévention ?",
+    options: [
+      "Il traduit les langues",
+      "Il détecte une maladie avant les symptômes",
+      "Il nettoie les océans",
+    ],
+    reponse: 1,
+  },
+];
