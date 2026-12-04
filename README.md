@@ -1,16 +1,50 @@
-# React + Vite
+# 🏛️ Musée 2046 – Les souvenirs du futur
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Projet de la **Nuit de l'Info 2026** (20ᵉ édition) – Sujet 1 : *le musée des réussites de l'Humanité*.
 
-Currently, two official plugins are available:
+🔗 **Site en ligne** : https://musee-2046-bice.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 💡 Le concept
 
-## React Compiler
+Tu reviens de 2046, mais tes souvenirs s'effacent. Visite les salles du musée pour les sauver avant qu'ils disparaissent. Un guide, **Nova**, t'accompagne, et une barre de progression montre combien de souvenirs tu as sauvés.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Fonctionnalités
 
-## Expanding the Oxlint configuration
+- 🏛️ **4 salles thématiques** : Climat et Énergie, Santé, IA et Éducation, Société et Solidarité
+- 🎩 **Collection insolite** : des objets nés de hasards heureux
+- ⏳ **Exposition éphémère** : elle change selon l'heure de la visite (matin, après-midi, nuit)
+- 🤖 **Visite guidée** avec Nova, notre mascotte
+- 🧠 **Quiz final** pour retenir ce qu'on a vu
+- 🌍 **Trois langues** : français, anglais et arabe (avec affichage de droite à gauche)
+- ♿ **Accessible à tous** : navigation au clavier, bouton « Aller au contenu », contrastes forts, lecteur d'écran (`aria-live`, barre de progression accessible), animations réduites si demandé
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🛠️ Technologies
+
+- React + Vite
+- React Router (`HashRouter`)
+- Site statique, sans backend : rapide, léger, hébergé sur Vercel (CDN mondial)
+
+## 🚀 Lancer le projet en local
+
+```bash
+git clone https://github.com/mohamedabdallahi84-lang/musee-2046.git
+cd musee-2046
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:5173
+
+## 📁 Structure
+
+```
+src/
+  components/   Entete, Guide, BarreSouvenirs
+  data/         contenus du musée en fr / en / ar
+  i18n/         textes de l'interface et gestion de la langue
+  pages/        Accueil, Salle, Collection, Exposition, Fin
+```
+
+## 👥 Équipe 
+
+Projet réalisé pendant la Nuit de l'Info 2026 par  éauipe prototype.
