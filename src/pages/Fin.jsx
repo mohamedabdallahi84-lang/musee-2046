@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { salles, quiz } from "../data/salles";
+import { useLangue } from "../i18n/LangueContext";
 
 export default function Fin({ visitees }) {
+  const { t, contenu } = useLangue();
+  const { salles, quiz } = contenu;
   const [reponses, setReponses] = useState({});
+
   const complet = visitees.length === salles.length;
   const nbRepondues = Object.keys(reponses).length;
   const score = quiz.filter((q, i) => reponses[i] === q.reponse).length;
@@ -12,18 +15,14 @@ export default function Fin({ visitees }) {
     setReponses((prev) => (prev[i] === undefined ? { ...prev, [i]: choix } : prev));
 
   return (
-    <main className="page">
-      <h1>Fin de la visite</h1>
+    <main className="page" tabIndex={-1}>
+      <h1>{t("finTitre")}</h1>
       <p>
-        Souvenirs sauvés : {visitees.length} / {salles.length}
+        {t("souvenirs")} : {visitees.length} / {salles.length}
       </p>
-      {complet ? (
-        <p>Bravo, tu as sauvé tous les souvenirs ! Teste maintenant ta mémoire.</p>
-      ) : (
-        <p>Il reste des salles à visiter, mais tu peux déjà tenter le quiz.</p>
-      )}
+      <p>{complet ? t("finBravo") : t("finReste")}</p>
 
-      <h2>🧠 Quiz final</h2>
+      <h2>{t("quizTitre")}</h2>
       {quiz.map((q, i) => (
         <div className="quiz" key={q.question}>
           <p>
@@ -52,14 +51,14 @@ export default function Fin({ visitees }) {
 
       <p aria-live="polite">
         {nbRepondues === quiz.length
-          ? `Score final : ${score} / ${quiz.length} ${
-              score === quiz.length ? "🎉 Tu es un vrai gardien du futur !" : "Continue, tu peux faire mieux !"
+          ? `${t("scoreFinal")} : ${score} / ${quiz.length} ${
+              score === quiz.length ? t("bravoGardien") : t("continuer")
             }`
-          : `Questions répondues : ${nbRepondues} / ${quiz.length}`}
+          : `${t("repondues")} : ${nbRepondues} / ${quiz.length}`}
       </p>
 
-      <p>Maintenant, construisons cet avenir ensemble.</p>
-      <Link to="/">Retourner au musée</Link>
+      <p>{t("construisons")}</p>
+      <Link to="/">{t("retourMusee")}</Link>
     </main>
   );
 }

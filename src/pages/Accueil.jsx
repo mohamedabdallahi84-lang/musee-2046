@@ -1,35 +1,37 @@
 import { Link } from "react-router-dom";
-import { salles } from "../data/salles";
 import BarreSouvenirs from "../components/BarreSouvenirs";
 import Guide from "../components/Guide";
+import { useLangue } from "../i18n/LangueContext";
 
 export default function Accueil({ visitees }) {
-  return (
-    <main className="page">
-      <h1>Musée 2046</h1>
-      <p>
-        Tu reviens du futur, mais tes souvenirs s'effacent. Visite les salles
-        pour les sauver !
-      </p>
+  const { t, contenu } = useLangue();
 
-      <Guide message="Bienvenue ! Je t'accompagne dans ce musée du futur. Choisis une salle pour commencer." />
+  return (
+    <main className="page" tabIndex={-1}>
+      <h1>{t("titre")}</h1>
+      <p>{t("accueilIntro")}</p>
+
+      <Guide message={t("guideAccueil")} />
       <BarreSouvenirs visitees={visitees} />
 
       <ul className="liste-salles">
-        {salles.map((s) => (
+        {contenu.salles.map((s) => (
           <li key={s.id}>
             <Link to={`/salle/${s.id}`}>
-              {s.emoji} {s.nom} {visitees.includes(s.id) && "✅"}
+              {s.emoji} {s.nom}{" "}
+              {visitees.includes(s.id) && (
+                <span role="img" aria-label={t("visitee")}>✅</span>
+              )}
             </Link>
           </li>
         ))}
       </ul>
 
-     <nav className="liens-bonus">
-  <Link to="/collection">🎩 Collection insolite</Link>
-  <Link to="/exposition">⏳ Exposition éphémère</Link>
-  <Link to="/fin">🏁 Terminer la visite</Link>
-</nav>
+      <nav className="liens-bonus">
+        <Link to="/collection">{t("collectionLien")}</Link>
+        <Link to="/exposition">{t("expositionLien")}</Link>
+        <Link to="/fin">{t("finLien")}</Link>
+      </nav>
     </main>
   );
 }

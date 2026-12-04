@@ -1,11 +1,13 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { salles } from "../data/salles";
 import BarreSouvenirs from "../components/BarreSouvenirs";
 import Guide from "../components/Guide";
+import { useLangue } from "../i18n/LangueContext";
 
 export default function Salle({ onVisite, visitees }) {
   const { id } = useParams();
+  const { t, contenu, fleches } = useLangue();
+  const { salles } = contenu;
   const index = salles.findIndex((s) => s.id === id);
   const salle = salles[index];
 
@@ -15,9 +17,9 @@ export default function Salle({ onVisite, visitees }) {
 
   if (!salle) {
     return (
-      <main className="page">
-        <p>Cette salle n'existe pas.</p>
-        <Link to="/">Retour à l'accueil</Link>
+      <main className="page" tabIndex={-1}>
+        <p>{t("salleInconnue")}</p>
+        <Link to="/">{fleches.retour} {t("retourAccueil")}</Link>
       </main>
     );
   }
@@ -26,14 +28,14 @@ export default function Salle({ onVisite, visitees }) {
   const suivante = salles[index + 1];
 
   return (
-    <main className="page">
-      <Link to="/">← Accueil</Link>
+    <main className="page" tabIndex={-1}>
+      <Link to="/">{fleches.retour} {t("retourAccueil")}</Link>
       <h1>
         {salle.emoji} {salle.nom}
       </h1>
       <p>{salle.intro}</p>
 
-      <Guide message="Regarde bien chaque objet : ce sont des souvenirs à sauver avant qu'ils s'effacent !" />
+      <Guide message={t("guideSalle")} />
       <BarreSouvenirs visitees={visitees} />
 
       <ul className="objets">
@@ -48,13 +50,21 @@ export default function Salle({ onVisite, visitees }) {
       </ul>
 
       <nav className="navigation-salles">
-        {precedente && (
-          <Link to={`/salle/${precedente.id}`}>← {precedente.nom}</Link>
+        {precedente ? (
+          <Link to={`/salle/${precedente.id}`}>
+            {fleches.retour} {precedente.nom}
+          </Link>
+        ) : (
+          <span />
         )}
         {suivante ? (
-          <Link to={`/salle/${suivante.id}`}>{suivante.nom} →</Link>
+          <Link to={`/salle/${suivante.id}`}>
+            {suivante.nom} {fleches.suite}
+          </Link>
         ) : (
-          <Link to="/fin">Terminer la visite →</Link>
+          <Link to="/fin">
+            {t("terminer")} {fleches.suite}
+          </Link>
         )}
       </nav>
     </main>

@@ -1,13 +1,14 @@
-import { salles } from "../data/salles";
+import { useLangue } from "../i18n/LangueContext";
 
 export default function BarreSouvenirs({ visitees }) {
-  const total = salles.length;
+  const { t, contenu } = useLangue();
+  const total = contenu.salles.length;
   const pourcentage = (visitees.length / total) * 100;
 
   return (
     <div className="barre">
       <p>
-        Souvenirs sauvés : {visitees.length} / {total}
+        {t("souvenirs")} : {visitees.length} / {total}
       </p>
       <div
         className="barre-fond"
@@ -15,7 +16,7 @@ export default function BarreSouvenirs({ visitees }) {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={visitees.length}
-        aria-label="Souvenirs sauvés"
+        aria-label={t("souvenirs")}
       >
         <div className="barre-remplie" style={{ width: `${pourcentage}%` }} />
       </div>
